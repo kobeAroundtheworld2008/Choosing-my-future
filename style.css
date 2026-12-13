@@ -1,8 +1,12 @@
-/* =================================
-   STEP 2: BOX SIZING
-================================= */
+/* ========================================
+   CHOOSING MY FUTURE - PHASE 5
+   Responsive CSS implementation
+   ======================================== */
 
-* {
+/* 1. Reset and box sizing */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -11,6 +15,328 @@ html {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-width: 320px;
     margin: 0;
-    padding: 0;
+    overflow-x: hidden;
+    color: #243641;
+    background-color: #f5f3ef;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* 2. Top navigation */
+nav {
+    display: flex;
+    order: -1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 36px;
+    width: 100%;
+    min-height: 70px;
+    padding: 0 160px;
+    background-color: #102d3a;
+}
+
+nav::before {
+    content: "CHOOSING MY FUTURE";
+    margin-right: auto;
+    color: #f5f3ef;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #dbe5e7;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #ffffff;
+}
+
+/* 3. Hero */
+header {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 448px);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 90px;
+    row-gap: 18px;
+    width: 100%;
+    min-height: 560px;
+    padding: 70px 110px 70px 160px;
+    color: #ffffff;
+    background-color: #102d3a;
+}
+
+header h1 {
+    align-self: end;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.02;
+}
+
+header p {
+    align-self: start;
+    margin: 0;
+    color: #dbe5e7;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+header::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 1;
+    background-image: url("images/pexels-brett-sayles-1493756.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+/* 4. Main content and shared section layout */
+main {
+    width: 100%;
+}
+
+section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 90px;
+    align-content: center;
+    min-height: 420px;
+    padding: 90px 160px;
+}
+
+section h2 {
+    align-self: end;
+    margin: 0;
+    color: #102d3a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+section p {
+    margin: 0 0 18px;
+    color: #354651;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+section p:last-child {
+    margin-bottom: 0;
+}
+
+figure {
+    margin: 0;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+figcaption {
+    display: none;
+}
+
+#introduction {
+    background-color: #f5f3ef;
+}
+
+#introduction h2 {
+    grid-column: 1;
+}
+
+#introduction p {
+    grid-column: 2;
+}
+
+#it-path {
+    background-color: #ffffff;
+}
+
+#it-path figure {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    max-width: 448px;
+    aspect-ratio: 1.4;
+}
+
+#it-path h2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#it-path p {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#pilot-dream {
+    background-color: #f5f3ef;
+}
+
+#pilot-dream h2 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#pilot-dream p {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#pilot-dream figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+    max-width: 448px;
+    aspect-ratio: 1.4;
+    justify-self: end;
+}
+
+#future {
+    background-color: #e7eff2;
+}
+
+#future h2 {
+    grid-column: 1;
+}
+
+#future p {
+    grid-column: 2;
+}
+
+#future figure {
+    display: none;
+}
+
+/* 5. Footer */
+footer {
+    padding: 36px 160px;
+    color: #dbe5e7;
+    background-color: #102d3a;
+}
+
+footer p {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    font-size: 0;
+}
+
+footer p::before {
+    content: "CHOOSING MY FUTURE";
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+footer p::after {
+    content: "Personal Blog";
+    font-size: 12px;
+}
+
+/* 6. Mobile layout at 390px */
+@media screen and (max-width: 600px) {
+    nav {
+        min-height: 54px;
+        padding: 0 20px;
+    }
+
+    nav::before {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    nav::after {
+        content: "";
+        width: 22px;
+        height: 14px;
+        border-top: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        background: linear-gradient(#ffffff, #ffffff) 0 50% / 100% 2px no-repeat;
+    }
+
+    header {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        row-gap: 14px;
+        min-height: 0;
+        padding: 42px 20px 20px;
+    }
+
+    header h1 {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 36px;
+    }
+
+    header p {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 13px;
+    }
+
+    header::after {
+        grid-column: 1;
+        grid-row: 3;
+        width: 100%;
+        aspect-ratio: 1.45;
+        margin-top: 10px;
+    }
+
+    section {
+        display: block;
+        min-height: 0;
+        padding: 50px 20px;
+    }
+
+    section h2 {
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+
+    section p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    #it-path figure,
+    #pilot-dream figure {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: 1.45;
+        margin-top: 28px;
+    }
+
+    footer {
+        padding: 28px 20px;
+    }
+
+    footer p::before,
+    footer p::after {
+        font-size: 10px;
+    }
 }
